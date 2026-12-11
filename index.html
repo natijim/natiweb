@@ -337,7 +337,7 @@ if($('#grid'))$('#grid').innerHTML=[0,1].map(c=>`<div class="col">${PROJECTS.fil
 /* ---------- canvas items ---------- */
 const POS={
   d:{sub:[644,35],about:[171,53],work:[930,180],title:[432,299],note:[162,414],fun:[860,425],li:[1000,40],ig:[1064,40],ml:[1128,40]},
-  m:{sub:[260,30],about:[40,100],work:[250,100],title:[68,326],note:[50,440],fun:[150,670],li:[44,690],ig:[44,754],ml:[44,818]}
+  m:{sub:[260,33],about:[0,682],work:[200,612],title:[80,350],note:[60,400],fun:[316,676],li:[0,240],ig:[0,160],ml:[0,80]}
 };
 const mob=()=>innerWidth<700;
 const pos=k=>{const p=POS[mob()?'m':'d'][k];return `left:${p[0]}px;top:${p[1]}px`};
