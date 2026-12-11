@@ -7,8 +7,9 @@
 <meta name="claude:search" content="A playful product designer portfolio that opens as a Figma-style canvas on a dotted grid. Visitors drag every element with magnetic snap-to-grid, draw with a pencil, leave sticky notes, open an About card that expands into a dark profile modal, and peek at a glass Work folder marked coming soon. It starts with a short animation where a named cursor types the title and hand-writes a note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f4f4;--ink:#000;--acc:#ff4f9a;--paper:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -753,7 +754,8 @@ if(rec){
   vp.addEventListener('pointermove',e=>{if(tool=='pencil'&&act&&act.k=='draw'){const w=toWorld(e.clientX,e.clientY);rec[rec.length-1].push([w.x,w.y,performance.now()])}});
 }
 
-(document.fonts?document.fonts.ready:Promise.resolve()).then(intro);
+// start once the title font is in (or after 1.2s at most), not after every icon font
+Promise.race([document.fonts?document.fonts.load('500 36px "Inter Tight"'):Promise.resolve(),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(intro);
 }
 </script>
 </body>
