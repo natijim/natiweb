@@ -69,6 +69,8 @@ a{color:inherit}
 #heart.drawn path{stroke-dashoffset:0}
 #note{rotate:-1.5deg}
 #note svg{display:block;overflow:visible}
+/* WebKit (Safari, every iPhone browser) doesn't paint the graphite filter: plain soft pencil line there */
+.nofx #note path,.nofx .stroke path{filter:none!important;stroke:#5a5a5a;stroke-opacity:.82;stroke-width:2.3}
 #note path,.stroke path{fill:none;stroke:#4f4f4f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#graphite-line)}
 #rec{position:fixed;left:40px;top:40px;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 80px);background:#111;color:#fff;border-radius:10px;padding:8px 8px 8px 14px;font-size:14px}
 #rec button{border:0;border-radius:7px;padding:8px 12px;min-height:36px;background:#2a2a2a;cursor:pointer}
@@ -306,6 +308,7 @@ footer a:hover{color:var(--acc)}
 <button id="skip">Skip intro</button>
 
 <script>
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|Android/.test(navigator.userAgent))||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('nofx');
 {
 const $=s=>document.querySelector(s);
 const vp=$('#vp'),world=$('#world'),dots=$('#dots'),cur=$('#cur'),bar=$('#bar'),skipBtn=$('#skip'),about=$('#about');
