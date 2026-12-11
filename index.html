@@ -69,6 +69,7 @@ a{color:inherit}
 #heart.drawn path{stroke-dashoffset:0}
 #note{rotate:-1.5deg}
 #note svg{display:block;overflow:visible}
+@media(max-width:699px){#bar [data-t=pencil]{display:none}}
 /* WebKit (Safari, every iPhone browser) doesn't paint the graphite filter: plain soft pencil line there */
 .nofx #note path,.nofx .stroke path{filter:none!important;stroke:#5a5a5a;stroke-opacity:.82;stroke-width:2.3}
 #note path,.stroke path{fill:none;stroke:#4f4f4f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#graphite-line)}
@@ -340,7 +341,7 @@ if($('#grid'))$('#grid').innerHTML=[0,1].map(c=>`<div class="col">${PROJECTS.fil
 /* ---------- canvas items ---------- */
 const POS={
   d:{sub:[644,35],about:[171,53],work:[930,180],title:[432,299],note:[162,414],fun:[860,425],li:[1000,40],ig:[1064,40],ml:[1128,40]},
-  m:{sub:[260,33],about:[0,682],work:[200,612],title:[80,262],note:[60,336],fun:[316,676],li:[0,240],ig:[0,160],ml:[0,80]}
+  m:{sub:[260,33],about:[0,682],work:[200,612],title:[80,352],note:[60,336],fun:[316,676],li:[0,240],ig:[0,160],ml:[0,80]}
 };
 const mob=()=>innerWidth<700;
 const pos=k=>{const p=POS[mob()?'m':'d'][k];return `left:${p[0]}px;top:${p[1]}px`};
@@ -357,7 +358,7 @@ const initial=()=>{return shotsHTML()+`
 <div class="item fade hid" id="sub" style="${pos('sub')}" data-name="Intro">Product Designer based in Barcelona<br>Currently @ Revolut</div>
 <div class="item fade hid" id="about-item" style="${pos('about')}" data-name="About me" data-go="about"><div class="acard"><div class="top"><div class="av" style="background-image:url(data:image/jpeg;base64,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)"></div><h4>About me<small>Natalia Buendía</small></h4></div><p>Product designer focused on people, ideas and meaningful design. <span>Based in Barcelona, currently @ Revolut. Before: Samphire Neuroscience, Minimum.run and more.</span></p><div class="blur"></div></div></div>
 <div class="item fade hid" id="work-item" style="${pos('work')}" data-name="Work"><div class="wf"><div class="folder"><div class="back"></div><div class="cards"><i></i><i>Aa</i><i></i></div><div class="front"><svg width="150" height="92" viewBox="0 0 150 92"><defs><linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs><path d="M1 14Q1 3 12 3H44Q52 3 57 9L61 14Q65 19 73 19H136Q149 19 149 32V52Q149 91 110 91H40Q1 91 1 52Z" fill="none" stroke="url(#rim)" stroke-width="1.6"/></svg><span class="ic">Work</span></div></div></div></div>
-<div class="item hid" id="note" style="${pos('note')}" data-name="Handwriting"><svg width="${HAND.w}" height="${HAND.h}" viewBox="0 0 ${HAND.w} ${HAND.h}">${HAND.s.map(()=>'<path d=""/>').join('')}</svg></div>
+${mob()?'':`<div class="item hid" id="note" style="${pos('note')}" data-name="Handwriting"><svg width="${HAND.w}" height="${HAND.h}" viewBox="0 0 ${HAND.w} ${HAND.h}">${HAND.s.map(()=>'<path d=""/>').join('')}</svg></div>`}
 <div class="item hid" id="title" style="${pos('title')}" data-name="Title"><span id="tt"></span></div>
 <div class="item fade hid soc" id="li" style="${pos('li')}" data-name="LinkedIn" data-href="https://www.linkedin.com/in/natalia-buendia-zamora/" data-tip="LinkedIn"><i class="ph-bold ph-linkedin-logo"></i></div>
 <div class="item fade hid soc" id="ig" style="${pos('ig')}" data-name="Instagram" data-href="https://www.instagram.com/ntaliabuendia/" data-tip="Instagram"><i class="ph-bold ph-instagram-logo"></i></div>
@@ -679,7 +680,8 @@ async function intro(){
   caret.remove();title.classList.remove('typing');
   await click();
 
-  // 3. pencil out, she writes the note: stroke by stroke, at hand speed
+  // 3. pencil out, she writes the note: stroke by stroke, at hand speed (desktop only)
+  if($('#note')){
   const note=$('#note');note.classList.remove('hid');
   const svg=note.querySelector('svg'),paths=[...svg.querySelectorAll('path')];
   const scr=(x,y)=>{const q=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());return [q.x,q.y]};
@@ -712,6 +714,7 @@ async function intro(){
   });
   if(!alive())return;
   await sl(450);if(!alive())return;
+  }
 
   // 4. the rest of the board appears
   cur.classList.remove('pencil');
